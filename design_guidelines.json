@@ -1,0 +1,78 @@
+{
+  "project_name": "Circuit Lab",
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) mixed with Retro-Futurism/Terminal Look. Evokes a precise scientific measurement instrument/oscilloscope.",
+  "colors": {
+    "background": "#05050A",
+    "surface": "#0C0C14",
+    "surface_highlight": "#161622",
+    "border": "rgba(34, 211, 238, 0.2)",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "accent_tensione": "#F59E0B",
+    "accent_corrente": "#06B6D4",
+    "accent_resistenza": "#F43F5E",
+    "glow_corrente": "drop-shadow(0 0 8px rgba(6, 182, 212, 0.6))",
+    "glow_tensione": "drop-shadow(0 0 8px rgba(245, 158, 11, 0.6))"
+  },
+  "typography": {
+    "headings": "Outfit, sans-serif",
+    "body": "IBM Plex Sans, sans-serif",
+    "mono": "IBM Plex Mono, monospace",
+    "rules": [
+      "Use IBM Plex Mono for all formulas (V = I × R), measurements, and real-time readouts.",
+      "Use Outfit for main section titles and concept names. Do NOT use Inter for headings.",
+      "Keep line-height tight for headings and relaxed for body text."
+    ]
+  },
+  "layout": {
+    "strategy": "The Control Room Grid",
+    "structure": "Two-panel split screen layout. Left panel (Theory & Analogies): 40% width, vertically scrollable. Right panel (Simulation Lab): 60% width, fixed/sticky viewport. Use grid-cols-1 on mobile, lg:grid-cols-12 on desktop (col-span-5 and col-span-7).",
+    "spacing": "Generous internal padding for theory cards (p-6, p-8). Tight gap (gap-4) for the dashboard control area."
+  },
+  "components": {
+    "theory_cards": {
+      "style": "Retro-Futurism Terminal Look",
+      "classes": "bg-[#0C0C14] border border-[#22D3EE]/20 rounded-xl p-6 relative overflow-hidden transition-all hover:border-[#22D3EE]/40 hover:shadow-[0_0_20px_rgba(34,211,238,0.1)]"
+    },
+    "sliders": {
+      "style": "Precision Lab Faders",
+      "instructions": "Heavily customize Shadcn Slider. The slider track should be dark, with the active fill matching the variable color (Amber for Tensione, Rose for Resistenza). Thumb should look like a sharp, technical marker rather than a generic round circle."
+    },
+    "circuit_simulation": {
+      "style": "Luminous Vector Lines",
+      "instructions": "Use SVG for the circuit diagram. Wires should be 2px strokes (slate-700 for empty, Cyan-400 for active flow). Electrons should be glowing Cyan circles moving along the SVG path. Bulb is a glowing radial gradient that scales its opacity based on Current (I)."
+    }
+  },
+  "motion": {
+    "electrons": "Smooth, infinite loop animation of electron particles moving along the circuit path. The animation duration/speed MUST inversely map to the Corrente (I) value (higher I = faster movement).",
+    "light_bulb": "Smooth opacity and scale transition for the glowing effect based on current.",
+    "interactions": "Subtle hover states on cards and controls."
+  },
+  "assets": {
+    "icons": "lucide-react (use icons like Zap, Activity, Settings, BookOpen)",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHx3YXRlciUyMHBpcGUlMjBwcmVzc3VyZSUyMHZhbHZlJTIwZW5naW5lZXJpbmd8ZW58MHx8fHwxNzgxOTg1MTI2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Industrial water pipe with pressure valve. Use in the Theory section as a visual metaphor for the water-flow analogy (Tensione = Pressione, Corrente = Flusso, Resistenza = Valvola).",
+        "category": "theory_analogy"
+      }
+    ]
+  },
+  "language": "Italian",
+  "accessibility": {
+    "contrast": "Ensure text contrast is high, especially for glowing neon text. Use text-shadow to enhance readability.",
+    "data_testid": "Add data-testid attributes to all interactive elements (e.g., slider-tensione, slider-resistenza, theory-card-tensione)."
+  },
+  "instructions_to_main_agent": [
+    "Build the application using React, Tailwind CSS, and Framer Motion.",
+    "Enforce strict adherence to the Italian language for ALL UI text, labels, and theory.",
+    "Implement the two-panel layout: Theory on the left, Interactive Lab on the right.",
+    "Theory section must include explanatory cards for Tensione, Corrente, Resistenza, and Legge di Ohm, including the water-flow analogy.",
+    "Show the formulas cleanly: V = I \u00d7 R, I = V / R, R = V / I.",
+    "Interactive Lab: Implement draggable sliders for Tensione (V) and Resistenza (R). Calculate Corrente (I = V/R) in real-time.",
+    "Build the circuit using SVG. Animate electrons along the wire path, with speed reacting dynamically to the 'I' value.",
+    "Implement a 'Circuito in Serie' demo button that adds a second resistor to the circuit visually, doubles total resistance, and shows the reduction in current.",
+    "Do not use generic SaaS dashboard aesthetics. Make it feel like an authentic, highly calibrated digital oscilloscope or physics lab instrument."
+  ]
+}
